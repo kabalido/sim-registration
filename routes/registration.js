@@ -2,12 +2,12 @@ import express from "express";
 
 
 import SimController from "../controller/sim_controller.js";
-//               /api/v1/sim
+
 const router = express.Router();
 
 router.get("/countries", SimController.getCountries);
-router.get("/state/:countryId", SimController.getStates);
-router.get("/city/:stateId", SimController.getCities);
+router.get("/countries/:countryId/states", SimController.getStatesByCountry);
+router.get("/states/:stateId/cities", SimController.getCitiesByState);
 router.get("/subscriber/:subno", SimController.isRegistered);
 router.get("/regs/:username", SimController.getRegistries);
 router.get("/stats/:username", SimController.getAgentStats);

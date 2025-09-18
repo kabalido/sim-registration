@@ -82,7 +82,7 @@ const SimController = {
         }
     },
 
-    getStates: async(req, res) =>{
+    getStatesByCountry: async(req, res) =>{
         let conn = null;
 
         if (!req.params.countryId) {
@@ -103,7 +103,7 @@ const SimController = {
         }
     },
 
-    getCities: async(req, res) =>{
+    getCitiesByState: async(req, res) =>{
         //console.log("Fetching City: ", req.params.stateId);
         let conn = null;
         if (!req.params.stateId) {
