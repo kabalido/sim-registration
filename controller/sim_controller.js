@@ -367,7 +367,9 @@ const SimController = {
                 INNER JOIN country C on D.issued_country_id = C.country_id \
                 INNER JOIN state S on C.country_id= S.country_id \
                 INNER JOIN city CC on S.state_id = CC.state_id \
-                inner join msisdns M on E.entity_id = M.entity_id where M.subno=?", [subno]);
+                inner join msisdns M on E.entity_id = M.entity_id where D.issued_city_id = CC.city_id and  M.subno=?", [subno]);
+            
+            console.log("Result len: ", result.length);
             
             if (result.length > 0)
                 res.status(200).json({status: 0, message: "Info retrieved successfully", data: result[0]});  
