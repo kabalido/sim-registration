@@ -25,3 +25,7 @@ coverage/
 *.sublime-project
 *.sublime-workspace
 .idea/
+
+# Image folder
+document_images/
+uploads/
