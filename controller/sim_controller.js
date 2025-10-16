@@ -9,6 +9,7 @@ const dbuser = process.env.DB_USER
 const dbpass = process.env.DB_PASS
 const dbname = process.env.DB_NAME
 const dbport = process.env.DB_PORT
+const base_url = process.env.SERVER_BASE_URL
 
 
 const pool = mysql.createPool({
@@ -362,12 +363,12 @@ const SimController = {
             conn = await getConnection();
             const result = await executeQuery(conn, "select M.subno, E.entity_id, E.entity_type, E.name, E.date_birth, E.place_birth, E.address, E.id_number, \
                 E.ocupation, E.sex, E.created_at, E.second_msisdn, D.document_type, C.country_name, CC.city_name, D.issued_date, D.expiry_date, \
-                CONCAT('http://192.168.1.129:8000/api/v1/sim/image/1/', M.subno) image1, CONCAT('http://192.168.1.129:8000/api/v1/sim/image/2/', M.subno) image2 \
+                CONCAT(?, '/api/v1/sim/image/1/', M.subno) image1, CONCAT(?, '/api/v1/sim/image/2/', M.subno) image2 \
                 from entity E inner join document D on E.entity_id=D.entity_id \
                 INNER JOIN country C on D.issued_country_id = C.country_id \
                 INNER JOIN state S on C.country_id= S.country_id \
                 INNER JOIN city CC on S.state_id = CC.state_id \
-                inner join msisdns M on E.entity_id = M.entity_id where D.issued_city_id = CC.city_id and  M.subno=?", [subno]);
+                inner join msisdns M on E.entity_id = M.entity_id where D.issued_city_id = CC.city_id and  M.subno=?", [base_url, base_url, subno]);
             
             console.log("Result len: ", result.length);
             
@@ -505,6 +506,8 @@ const SimController = {
             }
 
             const imagePrex = result[0].id_number
+
+            console.log(`./document_images/${imagePrex}_image1.jpg`)
 
             res.set("Content-Type", "image/jpeg")
             if(imageId == 1)
